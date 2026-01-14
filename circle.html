@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Circle Calculator</title>
+</head>
+<body>
+
+<h2>Circle Calculator</h2>
+
+Radius: <input type="number" id="r" min="0"><br><br>
+
+<button onclick="calcArea()">Calculate Area</button>
+<button onclick="calcCirc()">Calculate Circumference</button>
+
+<p id="out">Result will show here</p>
+
+<script>
+function calcArea() {
+    let r = document.getElementById("r").value;
+    if (r <= 0 || r == "") {
+        document.getElementById("out").innerHTML = "Enter a positive radius";
+        return;
+    }
+    let area = Math.PI * r * r;
+    document.getElementById("out").innerHTML = "Area = " + area.toFixed(4);
+}
+
+function calcCirc() {
+    let r = document.getElementById("r").value;
+    if (r <= 0 || r == "") {
+        document.getElementById("out").innerHTML = "Enter a positive radius";
+        return;
+    }
+    let circ = 2 * Math.PI * r;
+    document.getElementById("out").innerHTML = "Circumference = " + circ.toFixed(4);
+}
+</script>
+
+</body>
+</html>
